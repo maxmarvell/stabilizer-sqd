@@ -1,0 +1,18 @@
+{
+  "started": "2026-05-04T21:45:01.803010+00:00",
+  "hostname": "nmslap008664",
+  "slurm_job_id": null,
+  "cuda_visible_devices": null,
+  "script": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/clifford_channel/plots/plot_clifford_adaptive_phase_size/plot_clifford_adaptive_phase_size.py",
+  "git_commit": "fdf5968",
+  "args": {
+    "input": "data/tfim/clifford_adaptive/clifford_adaptive_phase_size/run_0001/results.npz",
+    "output_dir": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/clifford_channel/plots/plot_clifford_adaptive_phase_size",
+    "tag": null,
+    "output": null,
+    "h_fixed": null,
+    "n_fixed": null
+  },
+  "input": "/home/k25127283/Desktop/Repos/stabilizer-sqd/data/tfim/clifford_adaptive/clifford_adaptive_phase_size/run_0001/results.npz",
+  "finished": "2026-05-04T21:45:05.069493+00:00"
+}

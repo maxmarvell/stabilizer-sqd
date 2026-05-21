@@ -11,3 +11,7 @@ dist/
 .coverage
 results/
 data/
+
+# Claude Code local state (project-skill files under .claude/skills/ are kept)
+.claude/settings.local.json
+.claude/*.lock

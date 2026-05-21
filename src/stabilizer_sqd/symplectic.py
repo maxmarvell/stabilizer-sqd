@@ -4,7 +4,39 @@ Each operator is a Python int of bit width 2*n_qubits with layout [x | z].
 Anticommutation = symplectic inner product (a_x * b_z + a_z * b_x) mod 2;
 linear independence = GF(2) rank.
 """
+
+from dataclasses import dataclass
 from typing import List, Tuple
+from collections import Counter
+
+import networkx as nx
+
+
+@dataclass(eq=False)
+class Vector:
+
+    bits: int
+    n_qubits: int
+
+    def __xor__(self, other: "Vector") -> "Vector":
+        assert self.n_qubits == other.n_qubits
+        return Vector(self.bits ^ other.bits, self.n_qubits)
+
+    def __ixor__(self, other: "Vector") -> "Vector":
+        assert self.n_qubits == other.n_qubits
+        self.bits ^= other.bits
+        return self
+
+    def __eq__(self, other: object) -> bool:
+        return (
+            isinstance(other, Vector) and self.bits == other.bits and self.n_qubits == other.n_qubits
+        )
+
+    def __hash__(self) -> int:
+        return hash((self.bits, self.n_qubits))
+    
+    def __str__(self) -> str:
+        return f"{self.bits:0{2 * self.n_qubits}b}"[::-1]
 
 
 def anticommutes(a: int, b: int, n_qubits: int) -> bool:
@@ -67,3 +99,15 @@ def try_add_generator(generators: List[int], candidate: int, n_qubits: int) -> b
 
 def symplectic_rank(vectors: List[int], n_qubits: int) -> int:
     return gf2_rank(vectors, 2 * n_qubits)
+
+
+def build_commutation_graph(samples: list[Vector], n_qubits: int) -> nx.Graph:
+    items = [(w.bits, c) for w, c in Counter(samples).items() if w.bits != 0]
+    G = nx.Graph()
+    for bits, count in items:
+        G.add_node(bits, weight=count)
+    for i, (bi, _) in enumerate(items):
+        for bj, _ in items[i + 1:]:
+            if not anticommutes(bi, bj, n_qubits):
+                G.add_edge(bi, bj)
+    return G

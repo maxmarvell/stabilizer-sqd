@@ -1,0 +1,47 @@
+{
+  "started": "2026-05-19T09:47:21.922630+00:00",
+  "hostname": "nmslap008664",
+  "slurm_job_id": null,
+  "cuda_visible_devices": null,
+  "script": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/bell_sampling/plots/lagrangian_scenarios/plot.py",
+  "git_commit": "fdf5968",
+  "args": {
+    "n_qubits": 4,
+    "n_samples": 5000,
+    "theta": 0.7853981633974483,
+    "seed": 0,
+    "max_lagrangian_attempts": 500,
+    "output_dir": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/bell_sampling/plots/lagrangian_scenarios",
+    "tag": null
+  },
+  "finished": "2026-05-19T09:47:21.922586+00:00",
+  "scenario_summary": [
+    {
+      "name": "Same Lagrangian",
+      "family": "bitstrings",
+      "V": 15,
+      "density": 1.0,
+      "L_head": 1,
+      "SRE_alpha2": 0.0,
+      "overlap_s1_s2_sq": 0.0
+    },
+    {
+      "name": "Overlapping",
+      "family": "overlapping",
+      "V": 39,
+      "density": 0.611336032388664,
+      "L_head": 4,
+      "SRE_alpha2": 0.8479969065549513,
+      "overlap_s1_s2_sq": 0.25
+    },
+    {
+      "name": "Disjoint",
+      "family": "comp-x",
+      "V": 135,
+      "density": 0.5223880597014925,
+      "L_head": 45,
+      "SRE_alpha2": 1.6620035364849848,
+      "overlap_s1_s2_sq": 0.0625
+    }
+  ]
+}

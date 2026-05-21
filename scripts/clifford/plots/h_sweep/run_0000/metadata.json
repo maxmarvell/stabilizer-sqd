@@ -1,0 +1,16 @@
+{
+  "started": "2026-05-04T18:22:02.022703+00:00",
+  "hostname": "nmslap008664",
+  "slurm_job_id": null,
+  "cuda_visible_devices": null,
+  "script": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/clifford_channel/plots/h_sweep/plot.py",
+  "git_commit": "fdf5968",
+  "args": {
+    "input": "data/tfim/clifford_adaptive/clifford_adaptive_h_sweep/run_0004/results.npz",
+    "output_dir": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/clifford_channel/plots/h_sweep",
+    "tag": null,
+    "output": null
+  },
+  "input": "/home/k25127283/Desktop/Repos/stabilizer-sqd/data/tfim/clifford_adaptive/clifford_adaptive_h_sweep/run_0004/results.npz",
+  "finished": "2026-05-04T18:22:03.246108+00:00"
+}

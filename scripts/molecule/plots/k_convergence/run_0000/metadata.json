@@ -1,0 +1,17 @@
+{
+  "started": "2026-05-19T09:34:51.696488+00:00",
+  "hostname": "nmslap008664",
+  "slurm_job_id": null,
+  "cuda_visible_devices": null,
+  "script": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/molecule/plots/k_convergence/plot.py",
+  "git_commit": "fdf5968",
+  "args": {
+    "input": "data/molecule/bond_sweep/run_0003/results.npz",
+    "r_values": null,
+    "output_dir": "/home/k25127283/Desktop/Repos/stabilizer-sqd/scripts/molecule/plots/k_convergence",
+    "tag": null,
+    "output": null
+  },
+  "input": "/home/k25127283/Desktop/Repos/stabilizer-sqd/data/molecule/bond_sweep/run_0003/results.npz",
+  "finished": "2026-05-19T09:34:54.133965+00:00"
+}

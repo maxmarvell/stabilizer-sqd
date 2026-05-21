@@ -2,6 +2,7 @@
 
 H = -J sum_i Z_i Z_{i+1} - h sum_i X_i; periodic adds the Z_{n-1} Z_0 term.
 """
+
 from dataclasses import dataclass
 
 import qulacs

@@ -2,24 +2,24 @@
 import numpy as np
 import qulacs
 
-from stabilizer_sqd import conversions, subspace
+from stabilizer_sqd import subspace
 
 
 def test_self_overlap_is_one():
-    stab = conversions.bitstring_to_stabilizer(0, 2)
+    stab = subspace.bitstring_to_stabilizer(0, 2)
     S = subspace.compute_overlap_matrix([stab])
     assert np.isclose(S[0, 0].real, 1.0)
 
 
 def test_orthogonal_bitstrings_diagonal():
-    s00 = conversions.bitstring_to_stabilizer(0b00, 2)
-    s11 = conversions.bitstring_to_stabilizer(0b11, 2)
+    s00 = subspace.bitstring_to_stabilizer(0b00, 2)
+    s11 = subspace.bitstring_to_stabilizer(0b11, 2)
     S = subspace.compute_overlap_matrix([s00, s11])
     assert np.allclose(S, np.eye(2))
 
 
 def test_overlap_matrix_hermitian():
-    states = [conversions.bitstring_to_stabilizer(b, 2) for b in (0b00, 0b01, 0b10)]
+    states = [subspace.bitstring_to_stabilizer(b, 2) for b in (0b00, 0b01, 0b10)]
     S = subspace.compute_overlap_matrix(states)
     assert np.allclose(S, S.conj().T)
 
@@ -27,8 +27,8 @@ def test_overlap_matrix_hermitian():
 def test_h_matrix_for_z_hamiltonian_diagonal():
     H = qulacs.Observable(1)
     H.add_operator(1.0, "Z 0")
-    s0 = conversions.bitstring_to_stabilizer(0, 1)
-    s1 = conversions.bitstring_to_stabilizer(1, 1)
+    s0 = subspace.bitstring_to_stabilizer(0, 1)
+    s1 = subspace.bitstring_to_stabilizer(1, 1)
     Hm = subspace.compute_hamiltonian_matrix([s0, s1], H)
     assert np.isclose(Hm[0, 0].real, 1.0)
     assert np.isclose(Hm[1, 1].real, -1.0)
@@ -52,7 +52,7 @@ def test_gep_2x2_known():
 
 
 def test_build_S_and_H_matches_separate_calls():
-    states = [conversions.bitstring_to_stabilizer(b, 2) for b in (0b00, 0b01)]
+    states = [subspace.bitstring_to_stabilizer(b, 2) for b in (0b00, 0b01)]
     H = qulacs.Observable(2)
     H.add_operator(1.0, "Z 0")
     H.add_operator(0.5, "X 1")
