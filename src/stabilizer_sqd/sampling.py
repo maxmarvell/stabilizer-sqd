@@ -41,7 +41,7 @@ def bell_sample(state: qulacs.QuantumState, seed: int, n_samples: int) -> list[W
     doubled = np.outer(amps, amps.conj()).reshape(-1)
 
     doubled_state = qulacs.QuantumState(2 * n)
-    doubled_state.load(doubled.tolist())
+    doubled_state.load(doubled)
 
     circuit = qulacs.QuantumCircuit(2 * n)
     for i in range(n):

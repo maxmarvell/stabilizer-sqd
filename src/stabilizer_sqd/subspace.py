@@ -47,7 +47,7 @@ def stabilizer_to_state_vector(stab: StabilizerState) -> qulacs.QuantumState:
     sim.do_tableau(tab, list(range(stab.n_qubits)))
     amps = np.asarray(sim.state_vector(endian="little"), dtype=np.complex128)
     state = qulacs.QuantumState(stab.n_qubits)
-    state.load(amps.tolist())
+    state.load(amps)
     return state
 
 

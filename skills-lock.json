@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "pyscf": {
+      "source": "tondevrel/scientific-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/pyscf/SKILL.md",
+      "computedHash": "68f51e1556e3585ff3d7218bfc3ebf6f78435c0784c80f2371aad1b0a6fb62b8"
+    }
+  }
+}

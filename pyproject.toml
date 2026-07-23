@@ -13,7 +13,7 @@ dependencies = [
     "stim>=1.13",
     "qulacs>=0.6",
     "networkx>=3.0",
-    "shadows @ git+https://github.com/maxmarvell/tomography.git@799e85290ec49e2b947216ea14ea1bac5b31cef2"
+    "shadows @ git+https://github.com/maxmarvell/tomography.git@e66764f8a4a702c1d2ae2d14eaba72583ba98b7a"
 ]
 
 [project.optional-dependencies]
